@@ -12,38 +12,13 @@ private:
     sf::RectangleShape shape;
 
 public:
-    Paletka(float x, float y, float szerokosc, float wysokosc, float predkosc)
-        : x(x), y(y), szerokosc(szerokosc), wysokosc(wysokosc), predkosc(predkosc)
-    {
-        shape.setSize({szerokosc, wysokosc});
-        shape.setOrigin({szerokosc / 2.f, wysokosc / 2.f});
-        shape.setPosition({x, y});
-        shape.setFillColor(sf::Color(100, 200, 200));
-    }
+    Paletka(float x, float y, float szerokosc, float wysokosc, float predkosc);
 
-    void moveLeft() {
-        x = x - predkosc;
-        shape.setPosition({x, y});
-    }
-
-    void moveRight() {
-        x = x + predkosc;
-        shape.setPosition({x, y});
-    }
-
-    void clampToBounds(float width) {
-        if (x - szerokosc / 2.f < 0.f) {
-            x = szerokosc / 2.f;
-        }
-        if (x + szerokosc / 2.f > width) {
-            x = width - szerokosc / 2.f;
-        }
-        shape.setPosition({x, y});
-    }
-
-    void draw(sf::RenderTarget& target) {
-        target.draw(shape);
-    }
+    void moveLeft(float dtScale = 1.f);
+    void moveRight(float dtScale = 1.f);
+    void setPosition(sf::Vector2f pos);
+    void clampToBounds(float width);
+    void draw(sf::RenderTarget& target) const;
 
     float getX() const { return x; }
     float getY() const { return y; }

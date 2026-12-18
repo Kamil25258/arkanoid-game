@@ -1,0 +1,2 @@
+C:\Users\kamil\Desktop\projekt1\mingw64\bin\g++ -c main.cpp Game.cpp Menu.cpp GameState.cpp Stone.cpp Paletka.cpp Pilka.cpp Liczeniepunktow.cpp HUD.cpp -I"C:\Users\kamil\Desktop\projekt1\SFML-3.1.0\include"
+C:\Users\kamil\Desktop\projekt1\mingw64\bin\g++ main.o Game.o Menu.o GameState.o Stone.o Paletka.o Pilka.o Liczeniepunktow.o HUD.o -o sfml-app -L"C:\Users\kamil\Desktop\projekt1\SFML-3.1.0\lib" -lsfml-graphics -lsfml-window -lsfml-system
